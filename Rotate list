@@ -1,0 +1,15 @@
+class Solution:
+    def rotateRight(self, head, k):
+        if not head:
+            return head
+        n = 1
+        end = head
+        while end.next:
+            end = end.next
+            n += 1
+        end.next = head
+        for _ in range(n - k % n):
+            end = end.next
+        head = end.next
+        end.next = None
+        return head
